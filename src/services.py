@@ -1,0 +1,61 @@
+import json
+import logging
+from typing import Dict, List
+
+
+def simple_search(search_query: str, transactions: List[Dict]) -> str:
+    """
+    Простой поиск транзакций по запросу пользователя.
+
+    Функция ищет указанную строку в полях "Описание" и "Категория"
+    каждой транзакции. Поиск выполняется без учета регистра.
+
+    Аргументы:
+        search_query (str): Строка для поиска в транзакциях.
+                           Если пустая строка, функция вернет пустой список.
+        transactions (List[Dict]): Список транзакций, где каждая транзакция -
+                                  словарь с полями "Описание", "Категория" и другими.
+
+    Возвращает:
+        str: JSON-строка со списком найденных транзакций.
+             Если транзакции не найдены, возвращает пустой список в формате JSON.
+
+    Пример использования:
+        >>> transactions = [{"Описание": "Такси", "Категория": "Транспорт"}]
+        >>> simple_search("такси", transactions)
+        '[{"Описание": "Такси", "Категория": "Транспорт"}]'
+    """
+    # Логируем начало поиска
+    logging.info(f"Начало поиска по запросу: '{search_query}'")
+
+    # Для отладки выводим в консоль
+    print(f"Функция simple_search вызвана с запросом: '{search_query}'")
+    print(f"Количество транзакций для поиска: {len(transactions)}")
+
+    # Список для найденных транзакций
+    found_transactions = []
+
+    # Перебираем все транзакции
+    for transaction in transactions:
+        # Получаем описание и категорию, если поля нет - пустая строка
+        description = transaction.get("Описание", "")
+        category = transaction.get("Категория", "")
+
+        # Ищем запрос в описании ИЛИ категории
+        # Без учета регистра: "Такси" и "такси" - одинаково
+        # Проверяем, что запрос не пустой
+        if (search_query
+                and (search_query.lower() in description.lower()
+                     or search_query.lower() in category.lower())):
+            found_transactions.append(transaction)
+
+    # Логируем результат
+    logging.info(f"Поиск завершен. Найдено транзакций: {len(found_transactions)}")
+    print(f"Найдено транзакций: {len(found_transactions)}")
+
+    # Преобразуем список в JSON-строку
+    # ensure_ascii=False - чтобы русские буквы отображались правильно
+    # indent=2 - красивое форматирование с отступами
+    json_string = json.dumps(found_transactions, ensure_ascii=False, indent=2)
+
+    return json_string
