@@ -27,3 +27,6 @@ htmlcov/
 test_*.txt
 mylog.txt
 operations.log
+
+# Auto-generated JSON reports
+report_*.json
