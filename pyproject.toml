@@ -57,3 +57,29 @@ addopts = "-v --cov=src --cov-report=term-missing"
 
 [tool.poetry]
 package-mode = false
+
+# Кофигурация coverage
+[tool.coverage.run]
+omit = [
+    "src/main.py",           # Исключаем main.py - это консольное меню
+    "src/views.py:12,13",    # Игнорируем строки с dotenv импортом
+    "*/__pycache__/*",       # Исключаем кэш Python
+    "*.pyc",                 # Исключаем скомпилированные файлы
+    "tests/*",               # Исключаем тесты из отчета
+    "*/test_*.py"            # Исключаем тестовые файлы
+]
+
+[tool.coverage.report]
+# Исключаем стандартные строки из отчета
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

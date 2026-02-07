@@ -412,8 +412,8 @@ def test_get_currency_rates_missing_rates_key(monkeypatch):
 def test_main_page_empty_data(monkeypatch):
     """Проверяем main_page, когда нет данных (пустой DataFrame)"""
 
-    # ФИКС: добавляем аргумент file_path (даже если не используем)
-    def mock_loading_data(file_path='operations.xls'):
+    # Исправление: добавляем обязательный аргумент file_path
+    def mock_loading_data(file_path='operations.xlsx'):
         return pd.DataFrame()
 
     def mock_user_greeting(date_time):
@@ -440,8 +440,8 @@ def test_main_page_successful_execution(monkeypatch):
         'Описание': ['Тест']
     })
 
-    # ФИКС: добавляем аргумент file_path
-    def mock_loading_data(file_path='operations.xls'):
+    # Исправление: добавляем обязательный аргумент file_path
+    def mock_loading_data(file_path='operations.xlsx'):
         return test_data
 
     def mock_user_greeting(date_time):
@@ -501,7 +501,6 @@ def test_user_greeting_with_timestamp():
 
 def test_get_currency_rates_api_error(monkeypatch):
     """Тест, когда API возвращает ошибку (статус не 200)."""
-    import src.views
 
     def mock_get(url, params=None, headers=None, timeout=10):
         class MockResponse:
@@ -525,3 +524,36 @@ def test_get_currency_rates_api_error(monkeypatch):
     assert 'EUR' in result
     assert result['USD'] == 0.0
     assert result['EUR'] == 0.0
+
+
+def test_get_currency_rates_missing_api_key():
+    """Тест обработки отсутствия API ключа в .env.
+
+    Проверяет, что функция get_currency_rates корректно
+    выбрасывает ValueError при отсутствии API ключа.
+    """
+
+    # Сохраняем текущее значение ключа (если есть)
+    original_key = os.getenv('EXCHANGE_RATE_API_KEY')
+
+    try:
+        # Временно удаляем ключ из окружения
+        if 'EXCHANGE_RATE_API_KEY' in os.environ:
+            del os.environ['EXCHANGE_RATE_API_KEY']
+
+        # Пытаемся вызвать функцию - должна выбросить ValueError
+        from src.views import get_currency_rates
+
+        with pytest.raises(ValueError) as exc_info:
+            get_currency_rates(['USD'])
+
+        # Проверяем текст ошибки
+        assert "API ключ не найден" in str(exc_info.value)
+        assert "Проверьте файл .env" in str(exc_info.value)
+
+    finally:
+        # Восстанавливаем оригинальный ключ
+        if original_key is not None:
+            os.environ['EXCHANGE_RATE_API_KEY'] = original_key
+        elif 'EXCHANGE_RATE_API_KEY' in os.environ:
+            del os.environ['EXCHANGE_RATE_API_KEY']

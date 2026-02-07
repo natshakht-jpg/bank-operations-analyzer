@@ -32,9 +32,9 @@ def sample_transactions():
 
 # ТЕСТ 1: loading_data с существующим файлом
 def test_loading_data_existing_file():
-    """Тест загрузки существующего файла operations.xls."""
+    """Тест загрузки существующего файла operations.xlsx."""
     # Используем наш реальный файл
-    data_path = os.path.join('data', 'operations.xls')
+    data_path = os.path.join('data', 'operations.xlsx')
 
     if os.path.exists(data_path):
         result = loading_data(data_path)
@@ -42,8 +42,8 @@ def test_loading_data_existing_file():
         assert not result.empty
         print(f"✅ Файл загружен, строк: {len(result)}")
     else:
-        print("⚠ Файл operations.xls не найден, тест пропущен")
-        pytest.skip("Файл operations.xls не существует")
+        print("⚠ Файл operations.xlsx не найден, тест пропущен")
+        pytest.skip("Файл operations.xlsx не существует")
 
 
 # ТЕСТ 2: loading_data с несуществующим файлом

@@ -82,7 +82,7 @@ def spending_by_weekday(transactions: pd.DataFrame, date: Optional[str] = None) 
 
     # 3. Подготовка данных
     df = transactions.copy()
-    df['date'] = pd.to_datetime(df['date'])
+    df['date'] = pd.to_datetime(df['Дата операции'], dayfirst=True, format='%d.%m.%Y %H:%M:%S')
 
     # 4. Фильтрация
     mask = (df['date'] >= three_months_ago) & (df['date'] <= current_pd)
@@ -98,10 +98,10 @@ def spending_by_weekday(transactions: pd.DataFrame, date: Optional[str] = None) 
 
     # 7. Группировка и расчет
     result = (filtered
-              .groupby(['weekday', 'weekday_name'])['amount']
+              .groupby(['weekday', 'weekday_name'])['Сумма платежа']  # ← ИСПРАВЛЕНО
               .mean()
               .reset_index()
-              .rename(columns={'amount': 'average_spending'})
+              .rename(columns={'Сумма платежа': 'average_spending'})  # ← ИСПРАВЛЕНО
               .sort_values('weekday'))
 
     return result

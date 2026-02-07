@@ -5,6 +5,13 @@ from typing import Dict, List, Optional
 import pandas as pd
 import requests
 
+# Загрузка переменных окружения из .env (для API ключей)
+try:  # pragma: no cover
+    from dotenv import load_dotenv  # pragma: no cover
+    load_dotenv()  # pragma: no cover
+except ImportError:  # pragma: no cover
+    pass  # pragma: no cover
+
 from . import utils
 
 
@@ -131,7 +138,7 @@ def top_five_transactions(data: pd.DataFrame) -> List[Dict]:
     return result
 
 
-def get_currency_rates(currencies: Optional[list] = None) -> dict:
+def get_currency_rates(currencies: Optional[List[str]] = None) -> dict:
     """
     Получает актуальные курсы валют к RUB через API Layer.
 
@@ -147,7 +154,10 @@ def get_currency_rates(currencies: Optional[list] = None) -> dict:
     if currencies is None:
         currencies = ['USD', 'EUR']
 
-    api_key = 'HfW1GnyLKawDfuFjlTrserqrgpcr3zNj'
+    api_key = os.getenv('EXCHANGE_RATE_API_KEY')
+    if not api_key:
+        raise ValueError("API ключ не найден. Проверьте файл .env")
+
     rates = {}
 
     for currency in currencies:
@@ -196,7 +206,7 @@ def main_page(date_time: str) -> str:
         # Правильный путь к файлу (работает из любой папки)
         current_dir = os.path.dirname(os.path.abspath(__file__))
         project_root = os.path.dirname(current_dir)
-        data_path = os.path.join(project_root, "data", "operations.xls")
+        data_path = os.path.join(project_root, "data", "operations.xlsx")
 
         all_data = utils.loading_data(data_path)
 
