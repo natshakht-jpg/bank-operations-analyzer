@@ -1,55 +1,93 @@
 # Банковский анализатор операций
 
-Python-приложение для анализа банковских транзакций.
+Python-приложение для анализа банковских транзакций с консольным интерфейсом.
 
-## Задания
+## Функциональности
+- Анализ трат по дням недели за 3 месяца
+- Статистика по банковским картам (расходы, кешбэк)
+- Поиск транзакций по описанию или категории
+- Топ-5 транзакций за месяц
+- Курсы валют через API
+- Приветствие по времени суток
 
-### Задание 1: Утилиты (`src/utils.py`)
-Загрузка данных из JSON файлов, фильтрация транзакций по месяцам.
+## Установка и запуск
+```
+git clone <репозиторий>
+cd bank-operations-analyzer
+pip install -r requirements.txt
+python src/main.py
+```
 
-### Задание 2: Сервисы (`src/services.py`) 
-Поиск транзакций по описанию или категории. Регистронезависимый поиск.
-
-### Задание 3: Отчеты (`src/reports.py`) ВЫПОЛНЕНО
-- **Декораторы**: `report_decorator` и `report_decorator_with_name()`
-- **Функция**: `spending_by_weekday()` - средние траты по дням недели за 3 месяца
-- **Тесты**: 10 тестов, 100% покрытие кода
-
-### Задание 4: Веб-интерфейс (`src/views.py`)
-Приветствие по времени суток, статистика по картам, топ-5 транзакций, курсы валют.
+## Структура проекта
+```
+.
+├── src
+│ ├── __init__.py
+│ ├── utils.py
+│ ├── main.py
+│ ├── views.py
+│ ├── reports.py
+│ └── services.py
+├── data
+│ ├── operations.xlsx
+├── tests
+│ ├── __init__.py
+│ ├── test_utils.py
+│ ├── test_views.py
+│ ├── test_reports.py
+│ └── test_services.py
+├── user_settings.json
+├── .venv/
+├── .env
+├── .env_template
+├── .git/
+├── .idea/
+├── .flake8
+├── .gitignore
+├── pyproject.toml
+├── poetry.lock
+└── README.md
+```
 
 ## Тестирование
 ```
-# Запуск всех тестов (62 теста)
-pytest tests/ -v
+# Все тесты (63 теста)
+pytest
 
-# Проверка покрытия
-pytest --cov=src --cov-report=html
+# Coverage 100%
+pytest --cov=src
 
-# Проверка линтерами
-flake8 src/ --max-line-length=119
-isort src/ --check-only
+# Линтеры
+isort --check-only src/ tests/
+flake8 src/ tests/
 mypy src/ --ignore-missing-imports
 ```
 
 ## Результаты
-- 62 теста - все проходят
-- 100% покрытие reports.py
-- Линтеры пройдены: flake8, isort, mypy
 
-## Пример использования
+- 63 теста - все проходят
+- 100% coverage для всех модулей
+- Линтеры: isort, flake8, mypy - пройдены
+- Типизация: добавлены аннотации типов
 
-```
-from src.reports import spending_by_weekday
-import pandas as pd
+## Использование
 
-data = pd.DataFrame({
-    'date': ['2024-10-01'],
-    'amount': [100]
-})
-result = spending_by_weekday(data, date='2024-12-01')
-print(result)
-```
+Запуск: python src/main.py
 
-## Автор
-[Наталья Шахтарина] - курсовой проект.
+Меню:
+1. Полная сводка
+2. Приветствие по времени
+3. Поиск транзакций
+4. Траты по дням недели
+5. Статистика по картам
+6. Топ-5 транзакций
+7. Курсы валют
+8. Выход
+
+## Требования
+
+- Python 3.8+
+- Зависимости: pandas, requests, pytest
+- API ключ для курсов валют (опционально)
+
+Курсовой проект. Все функции реализованы и протестированы.
